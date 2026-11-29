@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пусковий пристрій Jump Starter 2000A — Надійний запуск авто взимку</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #091526 0%, #122847 50%, #0a192f 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear infinite;
+            opacity: 0.65;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .glow-btn {
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Сніг -->
+    <div id="snow-container"></div>
+
+    <!-- Шапка -->
+    <header class="container mx-auto px-4 py-6 flex justify-between items-center relative z-10">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">❄️</span>
+            <span class="font-extrabold text-xl tracking-wider text-sky-400">AUTO<span class="text-white">START</span></span>
+        </div>
+        <a href="#order" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 rounded-full text-sm transition">
+            Замовити зі знижкою
+        </a>
+    </header>
+
+    <!-- Головний екран -->
+    <section class="container mx-auto px-4 pt-6 pb-16 md:py-16 relative z-10">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <div class="inline-block bg-sky-500/20 border border-sky-400/30 text-sky-300 px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+                    ❄️ Зимовий хіт продажів • В наявності
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+                    Заведіть авто в будь-який мороз за <span class="text-sky-400">10 секунд!</span>
+                </h1>
+                <p class="text-slate-300 text-base md:text-lg mb-6">
+                    Потужний автомобільний бустер <strong>Jump Starter 2000A (15000 мА·год)</strong>. Більше ніякого «прикурювання» від сусідів та запізнень вранці.
+                </p>
+
+                <!-- Ціна -->
+                <div class="glass-card p-5 rounded-2xl mb-8 inline-block">
+                    <div class="flex items-baseline gap-4">
+                        <div>
+                            <span class="text-slate-400 line-through text-lg block">3 690 грн</span>
+                            <span class="text-3xl md:text-4xl font-extrabold text-sky-400">2 999 грн</span>
+                        </div>
+                        <span class="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-lg">
+                            Економія 691 грн
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#order" class="glow-btn bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-center px-8 py-4 rounded-xl text-lg">
+                        Оформити замовлення
+                    </a>
+                    <a href="#specs" class="glass-card hover:bg-white/10 text-center px-6 py-4 rounded-xl font-semibold transition">
+                        Характеристики
+                    </a>
+                </div>
+            </div>
+
+            <!-- Блок з фото -->
+            <div class="relative flex justify-center">
+                <div class="absolute inset-0 bg-sky-500/20 blur-3xl rounded-full"></div>
+                <div class="glass-card p-6 rounded-3xl relative z-10 max-w-md w-full text-center">
+                    <img src="https://prom.ua" 
+                         alt="Jump Starter 2000A" 
+                         onerror="this.src='https://placehold.co'"
+                         class="w-full h-auto rounded-2xl mx-auto shadow-2xl mb-4 object-contain bg-white p-2">
+                    <div class="flex justify-around text-xs text-sky-200 font-semibold">
+                        <span>⚡ Піковий струм 2000A</span>
+                        <span>🔋 15 000 мА·год</span>
+                        <span>🌡️ Для морозів</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Переваги -->
+    <section id="specs" class="container mx-auto px-4 py-14 relative z-10">
+        <h2 class="text-2xl md:text-4xl font-extrabold text-center mb-12">
+            Чому цей бустер має бути в кожному багажнику?
+        </h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">⚡</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">Піковий струм 2000 А</h3>
+                <p class="text-slate-300 text-sm">Пусковий струм 1000А та піковий 2000А гарантують миттєвий запуск навіть повністю розрядженого акумулятора.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">🚗</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">Бензин до 4.0 л / Дизель до 3.0 л</h3>
+                <p class="text-slate-300 text-sm">Підходить для більшості легкових автомобілів, кросоверів та позашляховиків.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">🔋</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">Ємність 15 000 мА·год</h3>
+                <p class="text-slate-300 text-sm">Великий запас енергії: вистачає на кілька запусків поспіль, а також працює як PowerBank для телефону.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">🛡️</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">Інтелектуальні затискачі</h3>
+                <p class="text-slate-300 text-sm">Захист від переполюсовки, короткого замикання та перевантаження. Безпечно навіть для новачків.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">📟</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">LED-дисплей контролю</h3>
+                <p class="text-slate-300 text-sm">Зручний цифровий екран точно показує рівень заряду батареї у відсотках.</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-3xl mb-3">🧳</div>
+                <h3 class="font-bold text-lg text-sky-300 mb-2">Повна комплектація</h3>
+                <p class="text-slate-300 text-sm">У комплекті: бустер, розумні клеми, USB-кабель для зарядки та фірмовий твердий кейс для зберігання.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма замовлення -->
+    <section id="order" class="container mx-auto px-4 py-16 relative z-10">
+        <div class="max-w-xl mx-auto glass-card p-8 md:p-10 rounded-3xl border-sky-400/30 shadow-2xl">
+            <div class="text-center mb-6">
+                <span class="text-3xl">🎁</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold mt-2">Оформити замовлення</h2>
+                <p class="text-slate-300 text-sm mt-2">Відправка Новою Поштою • Оплата при отриманні (післяплата).</p>
+            </div>
+
+            <form id="orderForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-sky-300 uppercase mb-1">Ваше Ім'я та Прізвище *</label>
+                    <input type="text" id="name" required placeholder="Наприклад: Олександр Ковальчук"
+                           class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-sky-300 uppercase mb-1">Номер телефону *</label>
+                    <input type="tel" id="phone" required placeholder="+38 (0__) ___ __ __"
+                           class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-sky-300 uppercase mb-1">Кількість (шт)</label>
+                    <select id="quantity" onchange="updateTotal()" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white focus:border-sky-400 focus:outline-none">
+                        <option value="1">1 шт. — 2 999 грн</option>
+                        <option value="2">2 шт. — 5 998 грн</option>
+                        <option value="3">3 шт. — 8 997 грн</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-sky-300 uppercase mb-1">Місто та відділення Нової Пошти *</label>
+                    <input type="text" id="delivery" required placeholder="Наприклад: м. Львів, відділення №5"
