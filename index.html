@@ -15,195 +15,35 @@
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 0 16px 40px;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 0 12px;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            color: #38bdf8;
-        }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 16px 40px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 12px; }
+        .logo { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 900; color: #38bdf8; }
         .logo span { color: #ffffff; }
-        .status-pill {
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: #7dd3fc;
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-        .hero {
-            text-align: center;
-            padding-top: 8px;
-        }
-        .top-tag {
-            color: #fbbf24;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-        .hero h1 {
-            font-size: 27px;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 4px;
-        }
-        .hero-sub {
-            color: #38bdf8;
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-        .podium {
-            position: relative;
-            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.25) 0%, rgba(12, 30, 56, 0.85) 100%);
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
-            border-radius: 26px;
-            padding: 22px 16px 28px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(56, 189, 248, 0.2);
-        }
-        .podium img {
-            width: 100%;
-            max-height: 290px;
-            object-fit: contain;
-            background: transparent;
-            display: block;
-            margin: 0 auto;
-            filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.75));
-        }
-        .price-pill {
-            display: inline-block;
-            background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 100%);
-            color: #062038;
-            font-size: 34px;
-            font-weight: 900;
-            padding: 10px 36px;
-            border-radius: 18px;
-            margin: -22px auto 12px;
-            position: relative;
-            z-index: 5;
-            box-shadow: 0 10px 25px rgba(34, 211, 238, 0.45);
-        }
-        .btn-order {
-            display: block;
-            width: 100%;
-            background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%);
-            color: #041527;
-            font-weight: 900;
-            font-size: 17px;
-            text-align: center;
-            text-decoration: none;
-            padding: 16px 20px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.45);
-            border: none;
-            cursor: pointer;
-            margin-bottom: 22px;
-        }
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-        .spec-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 18px;
-            padding: 14px 8px;
-            text-align: center;
-        }
+        .status-pill { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #7dd3fc; padding: 5px 12px; border-radius: 50px; font-size: 11px; font-weight: 800; }
+        .hero { text-align: center; padding-top: 8px; }
+        .top-tag { color: #fbbf24; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+        .hero h1 { font-size: 27px; font-weight: 900; line-height: 1.2; margin-bottom: 4px; }
+        .hero-sub { color: #38bdf8; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+        .podium { position: relative; background: radial-gradient(circle at center, rgba(56, 189, 248, 0.25) 0%, rgba(12, 30, 56, 0.85) 100%); border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 26px; padding: 22px 16px 28px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55); }
+        .podium img { width: 100%; max-height: 290px; object-fit: contain; display: block; margin: 0 auto; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.75)); }
+        .price-pill { display: inline-block; background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 100%); color: #062038; font-size: 34px; font-weight: 900; padding: 10px 36px; border-radius: 18px; margin: -22px auto 12px; position: relative; z-index: 5; box-shadow: 0 10px 25px rgba(34, 211, 238, 0.45); }
+        .btn-order { display: block; width: 100%; background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%); color: #041527; font-weight: 900; font-size: 17px; text-align: center; text-decoration: none; padding: 16px 20px; border-radius: 16px; box-shadow: 0 8px 25px rgba(56, 189, 248, 0.45); margin-bottom: 22px; }
+        .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 22px; }
+        .spec-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 14px 8px; text-align: center; }
         .spec-icon { font-size: 26px; margin-bottom: 6px; }
-        .spec-title {
-            font-size: 14px;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.25;
-        }
-        .spec-sub {
-            font-size: 12px;
-            color: #bae6fd;
-            margin-top: 3px;
-            font-weight: 600;
-        }
-        .order-card {
-            background: rgba(13, 32, 60, 0.92);
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
-            border-radius: 24px;
-            padding: 20px 16px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-        }
-        .order-card h2 {
-            text-align: center;
-            font-size: 18px;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .np-banner {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fecaca;
-            text-align: center;
-            padding: 8px;
-            border-radius: 11px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .form-full {
-            margin-bottom: 12px;
-        }
-        input, select {
-            width: 100%;
-            padding: 13px 12px;
-            border-radius: 12px;
-            border: 1px solid #2e486f;
-            background: #081528;
-            color: #ffffff;
-            font-size: 14px;
-            font-family: inherit;
-            outline: none;
-        }
+        .spec-title { font-size: 14px; font-weight: 900; color: #ffffff; line-height: 1.25; }
+        .spec-sub { font-size: 12px; color: #bae6fd; margin-top: 3px; font-weight: 600; }
+        .order-card { background: rgba(13, 32, 60, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 24px; padding: 20px 16px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6); }
+        .order-card h2 { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 12px; text-transform: uppercase; }
+        .np-banner { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; text-align: center; padding: 8px; border-radius: 11px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .form-full { margin-bottom: 12px; }
+        input, select { width: 100%; padding: 13px 12px; border-radius: 12px; border: 1px solid #2e486f; background: #081528; color: #ffffff; font-size: 14px; font-family: inherit; outline: none; }
         input::placeholder { color: #7c93b5; }
-        .btn-submit {
-            width: 100%;
-            background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
-            color: #041527;
-            font-weight: 900;
-            font-size: 15px;
-            padding: 15px;
-            border-radius: 14px;
-            border: none;
-            cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
-        }
+        .btn-submit { width: 100%; background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #041527; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 14px; border: none; cursor: pointer; text-transform: uppercase; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); }
     </style>
 </head>
 <body>
-
     <div class="container">
         <header>
             <div class="logo">❄️ AUTO<span>START</span></div>
@@ -214,44 +54,22 @@
             <div class="top-tag">✴️ МИТТЄВИЙ ЗАПУСК В МОРОЗ!</div>
             <h1>Бустер Jump Starter 2000A</h1>
             <div class="hero-sub">Потужний пусковий пристрій</div>
-
-            <div class="podium">
-                <img src="IMG_6847.png" alt="Jump Starter 12V 2000A">
-            </div>
-
+            <div class="podium"><img src="IMG_6847.png" alt="Jump Starter 12V 2000A"></div>
             <div class="price-pill">2 999 грн</div>
-
             <a href="#order" class="btn-order">ЗАМОВИТИ ЗАРАЗ ❄️</a>
         </section>
 
         <section class="specs-grid">
-            <div class="spec-card">
-                <div class="spec-icon">⚡</div>
-                <div class="spec-title">2000A</div>
-                <div class="spec-sub">Пік Струму</div>
-            </div>
-            <div class="spec-card">
-                <div class="spec-icon">🔋</div>
-                <div class="spec-title">15000 mAh</div>
-                <div class="spec-sub">Ємність</div>
-            </div>
-            <div class="spec-card">
-                <div class="spec-icon">🚗</div>
-                <div class="spec-title">Бензин до 4.0л</div>
-                <div class="spec-sub">Дизель до 3.0л</div>
-            </div>
-            <div class="spec-card">
-                <div class="spec-icon">🧳</div>
-                <div class="spec-title">Кейс</div>
-                <div class="spec-sub">у комплекті</div>
-            </div>
+            <div class="spec-card"><div class="spec-icon">⚡</div><div class="spec-title">2000A</div><div class="spec-sub">Пік Струму</div></div>
+            <div class="spec-card"><div class="spec-icon">🔋</div><div class="spec-title">15000 mAh</div><div class="spec-sub">Ємність</div></div>
+            <div class="spec-card"><div class="spec-icon">🚗</div><div class="spec-title">Бензин до 4.0л</div><div class="spec-sub">Дизель до 3.0л</div></div>
+            <div class="spec-card"><div class="spec-icon">🧳</div><div class="spec-title">Кейс</div><div class="spec-sub">у комплекті</div></div>
         </section>
 
         <section id="order" class="order-card">
             <div id="formWrap">
                 <h2>Швидке замовлення</h2>
                 <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
-
                 <div class="form-row">
                     <input type="text" id="name" placeholder="Імя та Прізвище">
                     <input type="tel" id="phone" placeholder="Номер Телефону">
@@ -267,10 +85,7 @@
                 <div class="form-full">
                     <input type="text" id="city" placeholder="Місто та № відділення Нової Пошти *">
                 </div>
-
-                <button type="button" class="btn-submit" onclick="sendOrder()">
-                    Підтвердити замовлення
-                </button>
+                <button type="button" class="btn-submit" onclick="sendOrder()">Підтвердити замовлення</button>
             </div>
 
             <div id="successBox" style="display:none; text-align:center; padding:24px 10px;">
@@ -283,6 +98,28 @@
 
     <script>
         function sendOrder() {
-            var n = document.getElementById("name").value.trim();
-            var p = document.getElementById("phone").value.trim();
+            var n = document.getElementById("name").value;
+            var p = document.getElementById("phone").value;
             var q = document.getElementById("qty").value;
+            var c = document.getElementById("city").value;
+
+            if (n === "" || p === "" || c === "") {
+                alert("Заповніть усі поля!");
+                return;
+            }
+
+            var txt = encodeURIComponent("НОВЕ ЗАМОВЛЕННЯ (Jump Starter 2000A)") + "%0A" +
+                      encodeURIComponent("Клієнт: " + n) + "%0A" +
+                      encodeURIComponent("Телефон: " + p) + "%0A" +
+                      encodeURIComponent("Кількість: " + q) + "%0A" +
+                      encodeURIComponent("Нова Пошта: " + c);
+
+            var img = new Image();
+            img.src = "https://telegram.org" + txt;
+
+            document.getElementById("formWrap").style.display = "none";
+            document.getElementById("successBox").style.display = "block";
+        }
+    </script>
+</body>
+</html>
