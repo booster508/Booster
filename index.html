@@ -32,7 +32,6 @@
             margin: 0 auto;
             padding: 0 16px 40px;
         }
-        /* Шапка */
         header {
             display: flex;
             justify-content: space-between;
@@ -58,7 +57,6 @@
             font-size: 11px;
             font-weight: 800;
         }
-        /* Заголовки */
         .hero {
             text-align: center;
             padding-top: 8px;
@@ -82,7 +80,6 @@
             font-weight: 700;
             margin-bottom: 18px;
         }
-        /* Крижаний подіум для прозорого фото бустера */
         .podium {
             position: relative;
             background: radial-gradient(circle at center, rgba(56, 189, 248, 0.25) 0%, rgba(12, 30, 56, 0.85) 100%);
@@ -100,7 +97,6 @@
             margin: 0 auto;
             filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.75));
         }
-        /* Плашка ціни */
         .price-pill {
             display: inline-block;
             background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 100%);
@@ -114,7 +110,6 @@
             z-index: 5;
             box-shadow: 0 10px 25px rgba(34, 211, 238, 0.45);
         }
-        /* Кнопка Замовити */
         .btn-order {
             display: block;
             width: 100%;
@@ -132,8 +127,6 @@
             margin-bottom: 22px;
         }
         .btn-order:active { transform: scale(0.98); }
-
-        /* 4 картки характеристик */
         .specs-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -160,8 +153,6 @@
             margin-top: 3px;
             font-weight: 600;
         }
-
-        /* Форма швидкого замовлення */
         .order-card {
             background: rgba(13, 32, 60, 0.92);
             border: 1.5px solid rgba(56, 189, 248, 0.45);
@@ -210,7 +201,6 @@
         }
         input::placeholder { color: #7c93b5; }
         input:focus, select:focus { border-color: #38bdf8; }
-
         .btn-submit {
             width: 100%;
             background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
@@ -285,7 +275,7 @@
 
                 <form id="orderForm">
                     <div class="form-row">
-                        <input type="text" id="name" required placeholder="Ім'я та Прізвище">
+                        <input type="text" id="name" required placeholder="Імя та Прізвище">
                         <input type="tel" id="phone" required placeholder="Номер Телефону">
                     </div>
                     <div class="form-row">
@@ -298,3 +288,11 @@
                     </div>
                     <div class="form-full">
                         <input type="text" id="city" required placeholder="Місто та № відділення Нової Пошти *">
+                    </div>
+
+                    <button type="submit" id="btnSubmit" class="btn-submit">
+                        Підтвердити замовлення
+                    </button>
+                </form>
+            </div>
+
