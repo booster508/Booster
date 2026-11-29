@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOSTART — Бустер Jump Starter 2000A</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #173663 0%, #071222 80%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: #bae6fd;
+            user-select: none;
+            pointer-events: none;
+            z-index: 99;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+        /* Шапка */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #38bdf8;
+        }
+        .logo span { color: #ffffff; }
+        .status-pill {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        /* Заголовки */
+        .hero {
+            text-align: center;
+            padding-top: 8px;
+        }
+        .top-tag {
+            color: #fbbf24;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .hero h1 {
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .hero-sub {
+            color: #38bdf8;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        /* Крижаний подіум для прозорого фото бустера */
+        .podium {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.25) 0%, rgba(12, 30, 56, 0.85) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 26px;
+            padding: 22px 16px 28px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(56, 189, 248, 0.2);
+        }
+        .podium img {
+            width: 100%;
+            max-height: 290px;
+            object-fit: contain;
+            background: transparent;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.75));
+        }
+        /* Плашка ціни */
+        .price-pill {
+            display: inline-block;
+            background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 100%);
+            color: #062038;
+            font-size: 34px;
+            font-weight: 900;
+            padding: 10px 36px;
+            border-radius: 18px;
+            margin: -22px auto 12px;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 10px 25px rgba(34, 211, 238, 0.45);
+        }
+        /* Кнопка Замовити */
+        .btn-order {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%);
+            color: #041527;
+            font-weight: 900;
+            font-size: 17px;
+            text-align: center;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.45);
+            border: none;
+            cursor: pointer;
+            margin-bottom: 22px;
+        }
+        .btn-order:active { transform: scale(0.98); }
+
+        /* 4 картки характеристик */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .spec-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 14px 8px;
+            text-align: center;
+        }
+        .spec-icon { font-size: 26px; margin-bottom: 6px; }
+        .spec-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+        .spec-sub {
+            font-size: 12px;
+            color: #bae6fd;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        /* Форма швидкого замовлення */
+        .order-card {
+            background: rgba(13, 32, 60, 0.92);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 24px;
+            padding: 20px 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        .order-card h2 {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .np-banner {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fecaca;
+            text-align: center;
+            padding: 8px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .form-full {
+            margin-bottom: 12px;
+        }
+        input, select {
+            width: 100%;
+            padding: 13px 12px;
+            border-radius: 12px;
+            border: 1px solid #2e486f;
+            background: #081528;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        input::placeholder { color: #7c93b5; }
+        input:focus, select:focus { border-color: #38bdf8; }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+            color: #041527;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 24px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="snow"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">❄️ AUTO<span>START</span></div>
+            <div class="status-pill">В НАЯВНОСТІ</div>
+        </header>
+
+        <section class="hero">
+            <div class="top-tag">✴️ МИТТЄВИЙ ЗАПУСК В МОРОЗ!</div>
+            <h1>Бустер Jump Starter 2000A</h1>
+            <div class="hero-sub">Потужний пусковий пристрій</div>
+
+            <div class="podium">
+                <img src="IMG_6847.png" alt="Jump Starter 12V 2000A">
+            </div>
+
+            <div class="price-pill">2 999 грн</div>
+
+            <a href="#order" class="btn-order">ЗАМОВИТИ ЗАРАЗ ❄️</a>
+        </section>
+
+        <section class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-icon">⚡</div>
+                <div class="spec-title">2000A</div>
+                <div class="spec-sub">Пік Струму</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">🔋</div>
+                <div class="spec-title">15000 mAh</div>
+                <div class="spec-sub">Ємність</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">🚗</div>
+                <div class="spec-title">Бензин до 4.0л</div>
+                <div class="spec-sub">Дизель до 3.0л</div>
+            </div>
+            <div class="spec-card">
+                <div class="spec-icon">🧳</div>
+                <div class="spec-title">Кейс</div>
+                <div class="spec-sub">у комплекті</div>
+            </div>
+        </section>
+
+        <section id="order" class="order-card">
+            <div id="formWrap">
+                <h2>Швидке замовлення</h2>
+                <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
+
+                <form id="orderForm">
+                    <div class="form-row">
+                        <input type="text" id="name" required placeholder="Ім'я та Прізвище">
+                        <input type="tel" id="phone" required placeholder="Номер Телефону">
+                    </div>
+                    <div class="form-row">
+                        <select id="qty" onchange="recalc()">
+                            <option value="1">1 шт. (2 999 грн)</option>
+                            <option value="2">2 шт. (5 998 грн)</option>
+                            <option value="3">3 шт. (8 997 грн)</option>
+                        </select>
+                        <input type="text" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
+                    </div>
+                    <div class="form-full">
+                        <input type="text" id="city" required placeholder="Місто та № відділення Нової Пошти *">
