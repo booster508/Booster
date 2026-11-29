@@ -114,11 +114,15 @@
                       encodeURIComponent("Кількість: " + q) + "%0A" +
                       encodeURIComponent("Нова Пошта: " + c);
 
-            var img = new Image();
-            img.src = "https://telegram.org" + txt;
+            var url = "https://telegram.org" + txt;
 
-            document.getElementById("formWrap").style.display = "none";
-            document.getElementById("successBox").style.display = "block";
+            fetch(url, { mode: "no-cors" }).then(function() {
+                document.getElementById("formWrap").style.display = "none";
+                document.getElementById("successBox").style.display = "block";
+            }).catch(function() {
+                document.getElementById("formWrap").style.display = "none";
+                document.getElementById("successBox").style.display = "block";
+            });
         }
     </script>
 </body>
