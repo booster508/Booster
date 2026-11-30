@@ -71,17 +71,18 @@
             <div id="formWrap">
                 <h2>Швидке замовлення</h2>
                 <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
-                <form id="orderForm">
+                <form action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="0ed94fdb-ae01-461d-8316-057223ace5c5">
                     <input type="hidden" name="subject" value="Нове замовлення Jump Starter 2000A">
                     <input type="hidden" name="from_name" value="AUTOSTART Магазин">
+                    <input type="hidden" name="redirect" value="https://github.io">
 
                     <div class="form-row">
-                        <input type="text" name="Клієнт" id="name" required placeholder="Імя та Прізвище">
-                        <input type="tel" name="Телефон" id="phone" required placeholder="Номер Телефону">
+                        <input type="text" name="Клієнт" required placeholder="Імя та Прізвище">
+                        <input type="tel" name="Телефон" required placeholder="Номер Телефону">
                     </div>
                     <div class="form-row">
-                        <select name="Кількість" id="qty">
+                        <select name="Кількість">
                             <option value="1 шт (2999 грн)">1 шт. (2 999 грн)</option>
                             <option value="2 шт (5998 грн)">2 шт. (5 998 грн)</option>
                             <option value="3 шт (8997 грн)">3 шт. (8 997 грн)</option>
@@ -89,9 +90,9 @@
                         <input type="text" name="Доставка" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
                     </div>
                     <div class="form-full">
-                        <input type="text" name="Відділення_НП" id="city" required placeholder="Місто та № відділення Нової Пошти *">
+                        <input type="text" name="Відділення_НП" required placeholder="Місто та № відділення Нової Пошти *">
                     </div>
-                    <button type="submit" id="btnSubmit" class="btn-submit">Підтвердити замовлення</button>
+                    <button type="submit" class="btn-submit">Підтвердити замовлення</button>
                 </form>
             </div>
 
@@ -105,42 +106,11 @@
     </div>
 
     <script>
-        document.getElementById("orderForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            var btn = document.getElementById("btnSubmit");
-            btn.disabled = true;
-            btn.innerText = "Відправка...";
-
-            var formData = new FormData(this);
-            var object = {};
-            formData.forEach(function(value, key) {
-                object[key] = value;
-            });
-
-            fetch("https://web3forms.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(object)
-            })
-            .then(function(response) {
-                if (response.status === 200) {
-                    document.getElementById("formWrap").style.display = "none";
-                    document.getElementById("successBox").style.display = "block";
-                } else {
-                    alert("Помилка при відправці. Спробуйте ще раз.");
-                    btn.disabled = false;
-                    btn.innerText = "Підтвердити замовлення";
-                }
-            })
-            .catch(function() {
-                alert("Помилка мережі. Перевірте інтернет.");
-                btn.disabled = false;
-                btn.innerText = "Підтвердити замовлення";
-            });
-        });
+        if (window.location.search.indexOf("ok=1") !== -1) {
+            document.getElementById("formWrap").style.display = "none";
+            document.getElementById("successBox").style.display = "block";
+            window.location.hash = "order";
+        }
     </script>
 </body>
 </html>
