@@ -70,25 +70,22 @@
             <div id="formWrap">
                 <h2>Швидке замовлення</h2>
                 <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
-                <form action="https://google.com" method="POST" target="hidden_iframe" onsubmit="showSuccess()">
-                    <div class="form-row">
-                        <input type="text" name="entry.998170580" required placeholder="Імя та Прізвище">
-                        <input type="tel" name="entry.1099063951" required placeholder="Номер Телефону">
-                    </div>
-                    <div class="form-row">
-                        <select name="entry.1166181131">
-                            <option value="1 шт (2999 грн)">1 шт. (2 999 грн)</option>
-                            <option value="2 шт (5998 грн)">2 шт. (5 998 грн)</option>
-                            <option value="3 шт (8997 грн)">3 шт. (8 997 грн)</option>
-                        </select>
-                        <input type="text" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
-                    </div>
-                    <div class="form-full">
-                        <input type="text" name="entry.275913551" required placeholder="Місто та № відділення Нової Пошти *">
-                    </div>
-                    <button type="submit" class="btn-submit">Підтвердити замовлення</button>
-                </form>
-                <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+                <div class="form-row">
+                    <input type="text" id="name" placeholder="Імя та Прізвище">
+                    <input type="tel" id="phone" placeholder="Номер Телефону">
+                </div>
+                <div class="form-row">
+                    <select id="qty">
+                        <option value="1 шт (2999 грн)">1 шт. (2 999 грн)</option>
+                        <option value="2 шт (5998 грн)">2 шт. (5 998 грн)</option>
+                        <option value="3 шт (8997 грн)">3 шт. (8 997 грн)</option>
+                    </select>
+                    <input type="text" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
+                </div>
+                <div class="form-full">
+                    <input type="text" id="city" placeholder="Місто та № відділення Нової Пошти *">
+                </div>
+                <button type="button" id="btnSubmit" class="btn-submit" onclick="sendGoogleOrder()">Підтвердити замовлення</button>
             </div>
 
             <div id="successBox" style="display:none; text-align:center; padding:24px 10px;">
@@ -100,11 +97,35 @@
     </div>
 
     <script>
-        function showSuccess() {
-            setTimeout(function() {
+        function sendGoogleOrder() {
+            var n = document.getElementById("name").value;
+            var p = document.getElementById("phone").value;
+            var q = document.getElementById("qty").value;
+            var c = document.getElementById("city").value;
+
+            if (n === "" || p === "" || c === "") {
+                alert("Будь ласка, заповніть усі поля!");
+                return;
+            }
+
+            var btn = document.getElementById("btnSubmit");
+            btn.disabled = true;
+            btn.innerText = "Відправка...";
+
+            var formUrl = "https://google.com" +
+                "?entry.998170580=" + encodeURIComponent(n) +
+                "&entry.1099063951=" + encodeURIComponent(p) +
+                "&entry.1166181131=" + encodeURIComponent(q) +
+                "&entry.275913551=" + encodeURIComponent(c) +
+                "&submit=Submit";
+
+            fetch(formUrl, { mode: "no-cors" }).then(function() {
                 document.getElementById("formWrap").style.display = "none";
                 document.getElementById("successBox").style.display = "block";
-            }, 500);
+            }).catch(function() {
+                document.getElementById("formWrap").style.display = "none";
+                document.getElementById("successBox").style.display = "block";
+            });
         }
     </script>
 </body>
