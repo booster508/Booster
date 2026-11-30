@@ -71,11 +71,8 @@
             <div id="formWrap">
                 <h2>Швидке замовлення</h2>
                 <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
-                <form action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="0ed94fdb-ae01-461d-8316-057223ace5c5">
-                    <input type="hidden" name="subject" value="Нове замовлення Jump Starter 2000A">
-                    <input type="hidden" name="from_name" value="AUTOSTART Магазин">
-                    <input type="hidden" name="redirect" value="https://github.io">
+                <form name="orders" method="POST" action="/?ok=1" data-netlify="true">
+                    <input type="hidden" name="form-name" value="orders">
 
                     <div class="form-row">
                         <input type="text" name="Клієнт" required placeholder="Імя та Прізвище">
