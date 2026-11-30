@@ -41,7 +41,7 @@
         input, select { width: 100%; padding: 13px 12px; border-radius: 12px; border: 1px solid #2e486f; background: #081528; color: #ffffff; font-size: 14px; font-family: inherit; outline: none; }
         input::placeholder { color: #7c93b5; }
         .btn-submit { width: 100%; background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #041527; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 14px; border: none; cursor: pointer; text-transform: uppercase; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); }
-        .btn-tg { display: inline-block; margin-top: 14px; background: #229ED9; color: #ffffff; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: 12px; text-decoration: none; }
+        .btn-tg { display: inline-block; margin-top: 14px; background: #229ED9; color: #ffffff; font-weight: 800; font-size: 14px; padding: 12px 22px; border-radius: 12px; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -71,52 +71,76 @@
             <div id="formWrap">
                 <h2>Швидке замовлення</h2>
                 <div class="np-banner">🚚 Відправка тільки Новою Поштою • Оплата при отриманні</div>
-                <div class="form-row">
-                    <input type="text" id="name" placeholder="Імя та Прізвище">
-                    <input type="tel" id="phone" placeholder="Номер Телефону">
-                </div>
-                <div class="form-row">
-                    <select id="qty">
-                        <option value="1 шт (2999 грн)">1 шт. (2 999 грн)</option>
-                        <option value="2 шт (5998 грн)">2 шт. (5 998 грн)</option>
-                        <option value="3 шт (8997 грн)">3 шт. (8 997 грн)</option>
-                    </select>
-                    <input type="text" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
-                </div>
-                <div class="form-full">
-                    <input type="text" id="city" placeholder="Місто та № відділення Нової Пошти *">
-                </div>
-                <button type="button" class="btn-submit" onclick="sendOrder()">Підтвердити замовлення</button>
+                <form id="orderForm">
+                    <input type="hidden" name="access_key" value="0ed94fdb-ae01-461d-8316-057223ace5c5">
+                    <input type="hidden" name="subject" value="Нове замовлення Jump Starter 2000A">
+                    <input type="hidden" name="from_name" value="AUTOSTART Магазин">
+
+                    <div class="form-row">
+                        <input type="text" name="Клієнт" id="name" required placeholder="Імя та Прізвище">
+                        <input type="tel" name="Телефон" id="phone" required placeholder="Номер Телефону">
+                    </div>
+                    <div class="form-row">
+                        <select name="Кількість" id="qty">
+                            <option value="1 шт (2999 грн)">1 шт. (2 999 грн)</option>
+                            <option value="2 шт (5998 грн)">2 шт. (5 998 грн)</option>
+                            <option value="3 шт (8997 грн)">3 шт. (8 997 грн)</option>
+                        </select>
+                        <input type="text" name="Доставка" value="Нова Пошта" readonly style="color:#fca5a5; font-weight:700; text-align:center;">
+                    </div>
+                    <div class="form-full">
+                        <input type="text" name="Відділення_НП" id="city" required placeholder="Місто та № відділення Нової Пошти *">
+                    </div>
+                    <button type="submit" id="btnSubmit" class="btn-submit">Підтвердити замовлення</button>
+                </form>
             </div>
 
             <div id="successBox" style="display:none; text-align:center; padding:24px 10px;">
                 <div style="font-size:48px; margin-bottom:8px;">✅</div>
-                <h3 style="font-size:20px; color:#38bdf8; margin-bottom:6px;">Заявка сформована!</h3>
-                <p style="color:#cbd5e1; font-size:13px;">Натисніть кнопку нижче, щоб надіслати замовлення менеджеру в Telegram:</p>
-                <a id="tgLink" href="#" class="btn-tg">Надіслати в Telegram ✈️</a>
+                <h3 style="font-size:20px; color:#38bdf8; margin-bottom:6px;">Замовлення прийнято!</h3>
+                <p style="color:#cbd5e1; font-size:13px;">Дякуємо! Ваша заявка вже в роботі. Очікуйте дзвінок для відправки Новою Поштою.</p>
+                <a href="tg://resolve?domain=andrunevchyn_v" class="btn-tg">Написати менеджеру в Telegram ✈️</a>
             </div>
         </section>
     </div>
 
     <script>
-        function sendOrder() {
-            var n = document.getElementById("name").value;
-            var p = document.getElementById("phone").value;
-            var q = document.getElementById("qty").value;
-            var c = document.getElementById("city").value;
+        document.getElementById("orderForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            var btn = document.getElementById("btnSubmit");
+            btn.disabled = true;
+            btn.innerText = "Відправка...";
 
-            if (n === "" || p === "" || c === "") {
-                alert("Заповніть усі поля!");
-                return;
-            }
+            var formData = new FormData(this);
+            var object = {};
+            formData.forEach(function(value, key) {
+                object[key] = value;
+            });
 
-            var message = "Замовлення Jump Starter 2000A | Ім'я: " + n + " | Тел: " + p + " | К-сть: " + q + " | Нова Пошта: " + c;
-            var tgUrl = "https://t.me" + encodeURIComponent(message);
-
-            document.getElementById("tgLink").href = tgUrl;
-            document.getElementById("formWrap").style.display = "none";
-            document.getElementById("successBox").style.display = "block";
-        }
+            fetch("https://web3forms.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(object)
+            })
+            .then(function(response) {
+                if (response.status === 200) {
+                    document.getElementById("formWrap").style.display = "none";
+                    document.getElementById("successBox").style.display = "block";
+                } else {
+                    alert("Помилка при відправці. Спробуйте ще раз.");
+                    btn.disabled = false;
+                    btn.innerText = "Підтвердити замовлення";
+                }
+            })
+            .catch(function() {
+                alert("Помилка мережі. Перевірте інтернет.");
+                btn.disabled = false;
+                btn.innerText = "Підтвердити замовлення";
+            });
+        });
     </script>
 </body>
 </html>
