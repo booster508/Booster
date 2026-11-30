@@ -41,7 +41,7 @@
         input, select { width: 100%; padding: 13px 12px; border-radius: 12px; border: 1px solid #2e486f; background: #081528; color: #ffffff; font-size: 14px; font-family: inherit; outline: none; }
         input::placeholder { color: #7c93b5; }
         .btn-submit { width: 100%; background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #041527; font-weight: 900; font-size: 15px; padding: 15px; border-radius: 14px; border: none; cursor: pointer; text-transform: uppercase; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); }
-        .btn-tg { display: inline-block; margin-top: 14px; background: #229ED9; color: #ffffff; font-weight: 800; font-size: 14px; padding: 12px 22px; border-radius: 12px; text-decoration: none; }
+        .btn-tg { display: inline-block; margin-top: 14px; background: #229ED9; color: #ffffff; font-weight: 800; font-size: 15px; padding: 14px 24px; border-radius: 12px; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -110,19 +110,12 @@
                 return;
             }
 
-            var txt = encodeURIComponent("Вітаю! Хочу замовити Бустер Jump Starter 2000A:") + "%0A" +
-                      encodeURIComponent("👤 Ім'я: " + n) + "%0A" +
-                      encodeURIComponent("📞 Телефон: " + p) + "%0A" +
-                      encodeURIComponent("📦 Кількість: " + q) + "%0A" +
-                      encodeURIComponent("🚚 Нова Пошта: " + c);
-
-            var tgUrl = "https://t.me" + txt;
+            var message = "Замовлення Jump Starter 2000A | Ім'я: " + n + " | Тел: " + p + " | К-сть: " + q + " | Нова Пошта: " + c;
+            var tgUrl = "https://t.me" + encodeURIComponent(message);
 
             document.getElementById("tgLink").href = tgUrl;
             document.getElementById("formWrap").style.display = "none";
             document.getElementById("successBox").style.display = "block";
-
-            window.location.href = tgUrl;
         }
     </script>
 </body>
